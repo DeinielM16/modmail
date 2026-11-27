@@ -1,4 +1,4 @@
-# Página de promotores MEducators 2027
+# Página de promotores MEDucators 2027
 
 `index.html` es una página estática que va directo al registro de promotores. El dossier
 (PDF) se abre en una ventana emergente desde la casilla "He leído los términos y
