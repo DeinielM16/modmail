@@ -39,6 +39,8 @@ fieldset{border:0;margin:1.2rem 0 0;padding:0}
 .opt:has(input:checked){border-color:var(--blue);background:#eaf1fb}
 .opt input{accent-color:var(--blue);width:1.1rem;height:1.1rem}
 
+.genrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.btn.small{padding:.55rem .9rem;font-size:.88rem;border-radius:10px}
 .terms{background:var(--orange-soft);border-radius:12px;padding:1rem;margin-top:1.5rem}
 .terms .accept{display:flex;gap:.7rem;align-items:flex-start;font-weight:500;margin:0;cursor:pointer}
 .terms input{margin-top:.2rem;width:1.2rem;height:1.2rem;accent-color:var(--blue);flex:none}
@@ -103,8 +105,13 @@ footer{text-align:center;font-size:.8rem;color:var(--muted);padding:0 1rem 2rem}
         <input id="universidad" name="universidad" type="text" required placeholder="Tu respuesta"></div>
 
       <div class="field"><label for="codigo">Código de promotor <span class="req">*</span>
-        <span class="hint">Con tu nombre o uno que elijas, por ejemplo TUNOMBRE27.</span></label>
-        <input id="codigo" name="codigo" type="text" required autocapitalize="characters" placeholder="Tu respuesta"></div>
+        <span class="hint">Escribe el que quieras (ej. TUNOMBRE27) o genéralo con los botones.</span></label>
+        <input id="codigo" name="codigo" type="text" required autocapitalize="characters" autocomplete="off" placeholder="Tu respuesta">
+        <div class="genrow">
+          <button class="btn ghost small" type="button" id="genName">Generar con mi nombre</button>
+          <button class="btn ghost small" type="button" id="genRand">Generar aleatorio</button>
+        </div>
+        <span class="hint" id="genHint" style="margin-top:.4rem" aria-live="polite"></span></div>
 
       <fieldset><legend>Tipo de Promotor</legend>
         <div class="opts">
@@ -205,10 +212,30 @@ f.addEventListener("submit", async e => {
   } finally { send.disabled = false; send.textContent = "Enviar"; }
 });
 f.addEventListener("reset", () => {
+  genHint.textContent = "";
   msg.hidden = true;
   acepto.disabled = true; terms.classList.add("locked");
   tip.textContent = "Toca el enlace para leerlos y poder marcar esta casilla.";
 });
+
+/* Generador de código de promotor */
+const codigo = document.getElementById("codigo"), genHint = document.getElementById("genHint");
+const clean = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
+document.getElementById("genName").addEventListener("click", () => {
+  const parts = document.getElementById("nombre").value.trim().split(/\s+/).map(clean).filter(Boolean);
+  if (!parts.length) { genHint.textContent = "Primero escribe tu nombre y apellido arriba."; document.getElementById("nombre").focus(); return; }
+  const first = parts[0].slice(0, 10);
+  const lastInitial = parts.length > 1 ? parts[parts.length > 2 ? parts.length - 2 : 1][0] : "";
+  codigo.value = first + lastInitial + "27";
+  genHint.textContent = "Código creado con tu nombre. Puedes editarlo si quieres.";
+});
+document.getElementById("genRand").addEventListener("click", () => {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", a = new Uint8Array(5);
+  crypto.getRandomValues(a);
+  codigo.value = Array.from(a, n => abc[n % abc.length]).join("") + "27";
+  genHint.textContent = "Código aleatorio generado. Puedes volver a generar o editarlo.";
+});
+codigo.addEventListener("input", () => { genHint.textContent = ""; });
 </script>
 </body>
 </html>
