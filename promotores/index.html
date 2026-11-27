@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promotores MEducators 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#061a44; --blue:#0b4a8f; --orange:#f5a623; --orange-soft:#fff1d6;
+  --bg:#eef1f8; --card:#fff; --ink:#0f1d3a; --muted:#52607e; --line:#d9deeb; --err:#c0392b; --ok:#1e7d4f;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;color:var(--blue)}
+h2 em,h1 em{font-style:normal;color:var(--orange)}
+h3{font-size:1.1rem;font-weight:700;color:var(--blue)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:0 0 .6rem}
+section{padding-block:2.6rem}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-block:3.2rem 3.6rem}
+.hero .brand{font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.hero .brand span{color:var(--orange)}
+.hero .brand small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.02em;color:#b9c6e6}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;letter-spacing:-.03em;margin-top:2.4rem}
+.hero h1 em{display:block}
+.hero p.lead{max-width:34rem;font-size:1.1rem;color:#d6def2;margin:1.2rem 0 1.8rem}
+.btn{display:inline-block;background:var(--orange);color:var(--navy);font:700 1rem var(--font);border:0;border-radius:12px;padding:.9rem 1.5rem;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* cards */
+.card{background:var(--card);border-radius:18px;padding:1.4rem 1.5rem;box-shadow:0 2px 14px rgba(11,40,100,.07)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:1.4rem}
+.grid>*{min-width:0}
+.steps{counter-reset:s;display:grid;gap:.9rem;margin-top:1.4rem}
+.step{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:800}
+.step p{margin:.3rem 0 0}
+ul{padding-left:1.2rem;margin:.6rem 0 0}
+li{margin:.3rem 0}
+.note{font-size:.85rem;color:var(--muted);margin-top:.9rem}
+
+/* earnings band */
+.band{background:linear-gradient(180deg,var(--navy),#0b3a82);color:#fff}
+.band h2{color:#fff}
+.price{background:rgba(255,255,255,.09);border-radius:18px;padding:1.2rem;text-align:center}
+.price b{display:block;font-size:.8rem;letter-spacing:.2em}
+.price strong{display:block;font-size:3.2rem;line-height:1.1;font-weight:800;color:var(--orange)}
+.perks{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:1rem}
+.perk{background:linear-gradient(135deg,var(--orange),#ffc860);color:var(--navy);border-radius:18px;padding:1.2rem 1.4rem}
+.perk h3{color:var(--navy)}
+.perk p{margin:.4rem 0 0}
+.band .card{color:var(--ink);margin-top:1rem}
+.band .note{color:#b9c6e6}
+
+/* tables */
+.tw{overflow-x:auto;margin-top:1.2rem;border-radius:14px;background:var(--card);box-shadow:0 2px 14px rgba(11,40,100,.07)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th{background:var(--blue);color:#fff;text-align:left;padding:.7rem .8rem}
+td{padding:.7rem .8rem;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800;color:var(--blue);background:var(--orange-soft)}
+
+/* accordion for the full conditions */
+details{background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin-top:.8rem;box-shadow:0 2px 14px rgba(11,40,100,.07)}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.warn{background:var(--orange-soft);border-radius:18px;padding:1.2rem 1.4rem;margin-top:1.2rem}
+
+/* form */
+.formcard{background:var(--card);border-radius:20px;padding:clamp(1.2rem,4vw,2.2rem);box-shadow:0 6px 30px rgba(11,40,100,.12);border-top:8px solid var(--orange)}
+.field{margin-top:1.3rem}
+label,legend{display:block;font-weight:700;margin-bottom:.4rem;padding:0}
+.req{color:var(--err)}
+.hint{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:invalid:not(:placeholder-shown){border-color:var(--err)}
+fieldset{border:0;margin:1.3rem 0 0;padding:0}
+.opts{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{display:flex;gap:.6rem;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-weight:500;margin:0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--blue);background:#eaf1fb}
+.opt input{accent-color:var(--blue);width:1.1rem;height:1.1rem}
+.accept{display:flex;gap:.7rem;align-items:flex-start;background:var(--orange-soft);border-radius:12px;padding:1rem;margin:1.6rem 0 0;font-weight:500;cursor:pointer}
+.accept input{margin-top:.25rem;width:1.2rem;height:1.2rem;accent-color:var(--blue);flex:none}
+.priv{font-size:.88rem;color:var(--muted);margin:.4rem 0 0}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#msg{margin-top:1rem;padding:.9rem 1rem;border-radius:10px;font-weight:700}
+#msg.ok{background:#e4f5ec;color:var(--ok)}
+#msg.bad{background:#fbe9e7;color:var(--err)}
+footer{background:var(--navy);color:#b9c6e6;text-align:center;font-size:.85rem;padding-block:1.6rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">ME<span>ducators</span><small>Educación en salud del futuro</small></div>
+    <p class="eyebrow" style="color:var(--orange);margin-top:2.4rem;margin-bottom:0">Dossier informativo · CACES 2027</p>
+    <h1 style="margin-top:.6rem">Promotores <em>MEducators</em></h1>
+    <p class="lead">Todo lo que necesitas para vender nuestros cursos del examen CACES, ganar comisiones y ser parte de la familia MEducators.</p>
+    <a class="btn" href="#registro">Registrarme como promotor</a>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Bienvenido/a</p>
+    <h2>Ya eres parte de la <em>familia MEducators</em></h2>
+    <p style="max-width:42rem">MEducators prepara a estudiantes de Medicina, Enfermería y Odontología para el examen CACES (EHEP). Como promotor, nos ayudas a que más compañeros lleguen a nuestros cursos y <b>ganas una comisión por cada venta</b>.</p>
+    <div class="grid">
+      <div class="card"><h3>1. Tu código</h3><p>Activamos un <b>código promocional personal</b> en la plataforma.</p></div>
+      <div class="card"><h3>2. Recomiendas</h3><p>Compartes los cursos con tus compañeros, amigos e internos.</p></div>
+      <div class="card"><h3>3. Ganas</h3><p>Cada compra con tu código te suma <b>comisión</b> y avanza hacia tus premios.</p></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h3>Qué te damos</h3>
+      <ul>
+        <li>Tu código personal activo en la plataforma.</li>
+        <li>Un <b>grupo de promotores</b> donde te avisamos de promociones y banners.</li>
+        <li>Charlas y webinars con nuestros coordinadores para resolver dudas (tuyas y de tus compañeros).</li>
+        <li>Premios por logros de ventas y un descuento especial si tú también darás el examen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--orange)">Tus ganancias</p>
+    <h2>Cuánto ganas <em>por curso vendido</em></h2>
+    <div class="grid">
+      <div class="price"><b>PREMIUM</b><strong>$10</strong>por cada curso vendido</div>
+      <div class="price"><b>PRO</b><strong>$7</strong>por cada curso vendido</div>
+      <div class="price"><b>ESTÁNDAR</b><strong>$5</strong>por cada curso vendido</div>
+    </div>
+    <p style="margin-top:1rem">Valen igual para la cohorte de <b>mayo 2027</b> y para la de <b>octubre 2027</b>.</p>
+    <div class="card">
+      <h3>Cuándo cobras</h3>
+      <p style="margin:.4rem 0 0">Tu comisión se liquida por periodos, sumando las ventas realizadas en el mes por cada curso (tú eliges si quieres cobrar <b>cada mes o cada trimestre</b>). El pago y su comprobante se coordinan contigo.</p>
+    </div>
+    <div class="perks">
+      <div class="perk"><h3>Cada 10 ventas</h3><p>Con tu <b>curso n.º 11</b> te bonificamos: si necesitas el curso, es <b>gratis para ti</b>; si no lo necesitas, <b>vendes ese curso y todo el dinero de esa venta es tuyo</b>.</p></div>
+      <div class="perk"><h3>Si darás el CACES en 2027</h3><p>Luego de tu <b>tercera venta</b> tienes un <b>descuento especial</b> en tu curso. Solo para promotores que darán el CACES en <b>mayo u octubre 2027</b>.</p></div>
+    </div>
+    <p class="note">Los valores y premios aplican según las condiciones vigentes del programa; cualquier cambio te lo avisamos por el grupo antes de aplicarse.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Tu código promocional</p>
+    <h2>Así funciona <em>tu código</em></h2>
+    <div class="steps">
+      <div class="card step"><div><h3>Te lo activamos</h3><p>Escríbenos y activamos en la plataforma un código personal con tu nombre o uno que elijas (ejemplo: <b>TUNOMBRE27</b>).</p></div></div>
+      <div class="card step"><div><h3>El estudiante lo usa al comprar</h3><p>Quien te llega a comprar debe escribir tu código en la sección <b>"Código de Promotor"</b> del formulario de registro. Es obligatorio para procesar su descuento y para que la venta se te asigne.</p></div></div>
+      <div class="card step"><div><h3>Se registra tu venta</h3><p>Cuando verificamos el pago, la venta queda a tu nombre y se suma a tu liquidación, sea para la cohorte de <b>mayo o de octubre 2027</b>.</p></div></div>
+    </div>
+    <div class="warn">
+      <h3 style="color:var(--navy)">Qué no hacer</h3>
+      <ul>
+        <li>No compartas tu código con personas que no conoces para "acumular": cada venta debe ser real.</li>
+        <li>No prometas precios o beneficios distintos a los que te informemos por el grupo.</li>
+        <li>No uses el material interno ni los datos de otros estudiantes fuera de MEducators.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Lo que vendes</p>
+    <h2>Los tres planes y <em>hasta cuándo se venden</em></h2>
+    <div class="tw"><table>
+      <thead><tr><th>Plan</th><th>Qué incluye (resumen)</th><th>Inicio</th><th>Se puede vender hasta</th></tr></thead>
+      <tbody>
+        <tr><td>PREMIUM</td><td>Todo: clases en vivo y grabadas (80+ h), los 15 simulacros programados con revisión en vivo, simulacro presencial previo al examen, banco de preguntas, estadísticas y acompañamiento</td><td>1 dic 2026</td><td>25 de marzo de 2027 (cuando inicia el Pro)</td></tr>
+        <tr><td>PRO</td><td>40 horas de clase (las más importantes), los 8 últimos simulacros con su revisión, banco de preguntas y acompañamiento</td><td>25 mar 2027</td><td>Una semana antes del examen (mediados de mayo)</td></tr>
+        <tr><td>ESTÁNDAR</td><td>Plataforma, banco de preguntas, 8 simulacros programados (sin clase de revisión) y simuladores ilimitados</td><td>Desde la compra</td><td>Sin límite de fecha</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Fechas de la cohorte de mayo 2027; el examen sigue supuesto para el 22–23 de mayo (la fecha oficial la confirma el CACES). Para la cohorte de octubre 2027 te avisaremos las fechas cuando estén definidas.</p>
+
+    <h2 style="margin-top:2rem;font-size:1.5rem">Precios de referencia</h2>
+    <div class="tw"><table style="min-width:440px">
+      <thead><tr><th>Plan</th><th>Precio total</th><th>En cuotas</th><th>Pago único</th></tr></thead>
+      <tbody>
+        <tr><td>Premium</td><td>$150</td><td>$125 en 3 cuotas</td><td>$110</td></tr>
+        <tr><td>Pro</td><td>$110</td><td>$90 en 3 cuotas</td><td>$80</td></tr>
+        <tr><td>Estándar</td><td>$80</td><td>$70 en 2 cuotas</td><td>$60</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Los precios incluyen IVA.</p>
+    <div class="card" style="margin-top:1rem"><h3>Con tu código, el estudiante elige cómo pagar</h3><p style="margin:.4rem 0 0">Al usar un código de promotor, quien compra puede optar por <b>pagar en cuotas</b> (el valor indicado en la tabla) o por <b>un solo pago</b>.</p></div>
+    <div class="warn"><h3 style="color:var(--navy)">"Entre panas es mejor"</h3><p style="margin:.4rem 0 0">Cuando llegan <b>3 o más personas con tu código, en grupo</b>, obtienen un precio especial por persona (Premium: <b>$100 c/u</b>), y también pueden <b>pagarlo en cuotas</b>. El precio para Pro y Estándar se te confirma en el grupo.</p></div>
+    <p class="note">Las demás promociones (por ejemplo, la de <b>Black Friday</b> que está vigente) se avisan en el grupo de promotores, con su vigencia.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Tus argumentos de venta</p>
+    <h2>Qué obtiene el estudiante <em>con MEducators</em></h2>
+    <div class="grid">
+      <div class="card"><h3>Banco de +3.500 preguntas</h3><p>Incluye las preguntas del examen de octubre 2026, con retroalimentación.</p></div>
+      <div class="card"><h3>80+ horas de clases (Premium)</h3><p>Clases en vivo y videoclases de las que tenemos en la plataforma.</p></div>
+      <div class="card"><h3>Simulacros programados</h3><p>Hasta 15, con revisión en vivo, más simuladores ilimitados.</p></div>
+      <div class="card"><h3>Simulacro presencial</h3><p>Uno previo a la fecha del examen (sede por confirmar).</p></div>
+      <div class="card"><h3>Calendario de estudio</h3><p>Informativo, para saber qué estudiar cada día.</p></div>
+      <div class="card"><h3>Docentes y tutores</h3><p>Equipo docente y coordinadores por carrera, siempre cerca.</p></div>
+      <div class="card"><h3>Estadísticas y Predictor</h3><p>Tu avance por tema y una estimación de tu resultado.</p></div>
+      <div class="card"><h3>Medu, asistente con IA</h3><p>Resuelve dudas de estudio en cualquier momento.</p></div>
+      <div class="card"><h3>Seguimiento y comunidad</h3><p>Grupos por carrera y acompañamiento de principio a fin.</p></div>
+    </div>
+    <div class="warn"><h3 style="color:var(--navy)">Nuestra garantía: acompañamiento completo</h3><p style="margin:.4rem 0 0">Cada estudiante tiene seguimiento durante todo el proceso: calendario, tutores, grupos de su carrera y revisión de sus simulacros. Nadie estudia solo.</p></div>
+    <p class="note">Cifras de contenido (preguntas, horas y simulacros) según el plan y la carrera; el equipo te informa cualquier actualización por el grupo.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Proceso de venta</p>
+    <h2>Cómo cierra la compra <em>tu estudiante</em></h2>
+    <div class="steps">
+      <div class="card step"><div><h3>Realiza su depósito</h3><p>Los datos para el depósito (banco, cuenta y titular) te los enviamos por el grupo de promotores. Comparte solo esos datos oficiales.</p></div></div>
+      <div class="card step"><div><h3>Te envía el comprobante con sus datos</h3><p>Nombres, celular, correo, carrera, plan, en qué mes da el examen, y cédula/RUC y dirección para la facturación. Reenvía todo a MEducators.</p></div></div>
+      <div class="card step"><div><h3>Completa el formulario de registro</h3>
+        <ul>
+          <li>Si <b>no tiene cuenta</b>: ingresa a <b>meducators.pro/checkout-rapido-caces</b></li>
+          <li>Si <b>ya tiene cuenta</b>: inicia sesión y presiona el botón flotante <b>"MEJORAR PLAN"</b>.</li>
+          <li>En "Código de Promotor" debe escribir <b>tu código</b> para procesar su descuento.</li>
+        </ul></div></div>
+    </div>
+    <div class="warn"><h3 style="color:var(--navy)">Y listo</h3><p style="margin:.4rem 0 0">Cuando comprobamos el pago, se le da acceso completo a la plataforma y tu venta queda registrada.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Tu equipo</p>
+    <h2>Grupo, material y <em>apoyo</em></h2>
+    <details open><summary>Grupo de promotores</summary><p>Por ahí te enviamos las promociones, banners y fechas importantes. También puedes compartir tus ideas y tus ventas con el equipo.</p></details>
+    <details><summary>Crea tus propios informativos</summary><p>Puedes hacer tus propias publicaciones, mensajes o afiches para promocionar los cursos. Usa siempre la información correcta, el nombre MEducators y tu código. Si quieres, te revisamos el material antes de publicarlo.</p></details>
+    <details><summary>Crea grupos con tus compañeros</summary><p>Puedes reunir a tus compañeros o internos en un grupo. Si tienen dudas, organizamos con nuestros coordinadores un <b>webinar o charla</b> para resolverlas.</p></details>
+    <details open><summary>Reglas de oro</summary>
+      <ul><li>Información clara y verdadera, sin promesas de aprobación garantizada.</li><li>Respeto a la privacidad: no compartas datos de estudiantes.</li><li>Cualquier duda sobre precios o promociones, consúltala en el grupo.</li></ul></details>
+  </div>
+</section>
+
+<section id="registro" style="background:#dfe6f5">
+  <div class="wrap">
+    <p class="eyebrow">Registro</p>
+    <h2>Base de datos de <em>Promotores</em></h2>
+    <p class="priv" style="font-size:1rem;margin-bottom:1.2rem">Los datos son privados y no transferibles.</p>
+    <form class="formcard" id="f" novalidate>
+      <p style="margin:0;color:var(--err);font-size:.9rem">* Indica que la pregunta es obligatoria</p>
+
+      <div class="field"><label for="nombre">Nombre y Apellido <span class="req">*</span></label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu respuesta"></div>
+
+      <div class="field"><label for="celular">Número de celular <span class="req">*</span></label>
+        <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Tu respuesta"></div>
+
+      <div class="field"><label for="correo">Correo electrónico (Gmail) <span class="req">*</span></label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required placeholder="Tu respuesta"></div>
+
+      <div class="field"><label for="ciudad">Ciudad <span class="req">*</span></label>
+        <input id="ciudad" name="ciudad" type="text" required placeholder="Tu respuesta"></div>
+
+      <div class="field"><label for="universidad">Universidad <span class="req">*</span></label>
+        <input id="universidad" name="universidad" type="text" required placeholder="Tu respuesta"></div>
+
+      <div class="field"><label for="codigo">Código de promotor <span class="req">*</span>
+        <span class="hint">Con tu nombre o uno que elijas, por ejemplo TUNOMBRE27.</span></label>
+        <input id="codigo" name="codigo" type="text" required autocapitalize="characters" placeholder="Tu respuesta"></div>
+
+      <fieldset><legend>Tipo de Promotor</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="tipo" value="Hospitalario"> Hospitalario</label>
+          <label class="opt"><input type="radio" name="tipo" value="Universitario"> Universitario</label>
+          <label class="opt"><input type="radio" name="tipo" value="Externo"> Externo</label>
+          <label class="opt"><input type="radio" name="tipo" value="Influencer"> Influencer</label>
+        </div>
+      </fieldset>
+
+      <label class="accept" for="acepto"><input id="acepto" name="acepto" type="checkbox" required>
+        <span>Leí el dossier y acepto las condiciones del programa de promotores: comisiones, uso del código, reglas de oro y lo que no debo hacer. <span class="req">*</span></span></label>
+
+      <div class="hp" aria-hidden="true"><label>No llenar <input id="web" name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+      <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap">
+        <button class="btn" type="submit" id="send" style="background:var(--blue);color:#fff">Enviar</button>
+        <button class="btn" type="reset" style="background:transparent;color:var(--blue);border:2px solid var(--blue)">Borrar formulario</button>
+      </div>
+      <div id="msg" role="status" aria-live="polite" hidden></div>
+      <p class="priv">Nunca envíes contraseñas a través de este formulario.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">MEducators · Programa de promotores CACES 2027 · WhatsApp +593 96 938 8040 · @MEDUCATORS</div>
+</footer>
+
+<script>
+/* Pega aquí la URL de tu Apps Script (termina en /exec). Ver README.md */
+const ENDPOINT = "";
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"), send = document.getElementById("send");
+function show(t, ok){ msg.hidden = false; msg.className = ok ? "ok" : "bad"; msg.textContent = t; }
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  if (f.web.value) return;                       // honeypot: bots
+  if (!ENDPOINT) { show("Falta conectar el formulario a Google Sheets (ENDPOINT vacío). Ver README.", false); return; }
+  const d = new FormData(f);
+  const body = new URLSearchParams();
+  for (const k of ["nombre","celular","correo","ciudad","universidad","codigo","tipo"]) body.set(k, (d.get(k) || "").toString().trim());
+  body.set("codigo", body.get("codigo").toUpperCase());
+  body.set("acepto_condiciones", "Sí");
+  send.disabled = true; send.textContent = "Enviando…";
+  try {
+    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
+    f.reset();
+    show("¡Listo! Recibimos tus datos. Te contactamos por WhatsApp para activar tu código.", true);
+  } catch (err) {
+    show("No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.", false);
+  } finally { send.disabled = false; send.textContent = "Enviar"; }
+});
+f.addEventListener("reset", () => { msg.hidden = true; });
+</script>
+</body>
+</html>
