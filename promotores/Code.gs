@@ -24,6 +24,7 @@ function doPost(e) {
     const existentes = sh.getLastRow() > 1
       ? sh.getRange(2, 7, sh.getLastRow() - 1, 1).getValues().flat() : [];
     const estado = existentes.indexOf(codigo) >= 0 ? "CÓDIGO REPETIDO" : "Nuevo";
+    sh.getRange(sh.getLastRow() + 1, 3).setNumberFormat("@");   // celular como texto (conserva el +)
     sh.appendRow([new Date(), p.nombre, p.celular, p.correo, p.ciudad, p.universidad,
                   codigo, p.tipo || "", p.acepto_condiciones || "", estado, ""]);
     return ContentService.createTextOutput("ok");

@@ -39,6 +39,9 @@ fieldset{border:0;margin:1.2rem 0 0;padding:0}
 .opt:has(input:checked){border-color:var(--blue);background:#eaf1fb}
 .opt input{accent-color:var(--blue);width:1.1rem;height:1.1rem}
 
+.phone{display:flex;gap:.5rem}
+.phone select{flex:0 0 42%;max-width:11rem;min-width:0;font:inherit;padding:.8rem .6rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-overflow:ellipsis}
+.phone input{flex:1;min-width:0}
 .genrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .btn.small{padding:.55rem .9rem;font-size:.88rem;border-radius:10px}
 .terms{background:var(--orange-soft);border-radius:12px;padding:1rem;margin-top:1.5rem}
@@ -93,7 +96,34 @@ footer{text-align:center;font-size:.8rem;color:var(--muted);padding:0 1rem 2rem}
         <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu respuesta"></div>
 
       <div class="field"><label for="celular">Número de celular <span class="req">*</span></label>
-        <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Tu respuesta"></div>
+        <div class="phone">
+          <select id="pais" name="pais" aria-label="País y prefijo">
+            <option value="593" selected>+593 Ecuador</option>
+            <option value="57">+57 Colombia</option>
+            <option value="51">+51 Perú</option>
+            <option value="591">+591 Bolivia</option>
+            <option value="58">+58 Venezuela</option>
+            <option value="56">+56 Chile</option>
+            <option value="54">+54 Argentina</option>
+            <option value="52">+52 México</option>
+            <option value="507">+507 Panamá</option>
+            <option value="506">+506 Costa Rica</option>
+            <option value="502">+502 Guatemala</option>
+            <option value="504">+504 Honduras</option>
+            <option value="503">+503 El Salvador</option>
+            <option value="505">+505 Nicaragua</option>
+            <option value="1809">+1809 Rep. Dominicana</option>
+            <option value="53">+53 Cuba</option>
+            <option value="595">+595 Paraguay</option>
+            <option value="598">+598 Uruguay</option>
+            <option value="55">+55 Brasil</option>
+            <option value="1">+1 Estados Unidos</option>
+            <option value="34">+34 España</option>
+            <option value="39">+39 Italia</option>
+          </select>
+          <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="Ej. 969388040" maxlength="14">
+        </div>
+        <span class="hint" style="margin-top:.4rem">Verifica que tu número esté bien escrito: por este medio te contactaremos.</span></div>
 
       <div class="field"><label for="correo">Correo electrónico (Gmail) <span class="req">*</span></label>
         <input id="correo" name="correo" type="email" autocomplete="email" required placeholder="Tu respuesta"></div>
@@ -196,10 +226,13 @@ f.addEventListener("submit", async e => {
   e.preventDefault();
   if (acepto.disabled) { show("Antes de enviar, abre y lee los términos y condiciones.", false); return; }
   if (!f.checkValidity()) { f.reportValidity(); return; }
+  const digits = f.celular.value.replace(/\D/g, "").replace(/^0+/, "");
+  if (digits.length < 7 || digits.length > 12) { show("Revisa tu número de celular: debe tener entre 7 y 12 dígitos, sin el prefijo del país.", false); f.celular.focus(); return; }
   if (f.web.value) return;                                     // honeypot: bots
   if (!ENDPOINT) { show("Falta conectar el formulario a Google Sheets (ENDPOINT vacío). Ver README.", false); return; }
   const d = new FormData(f), body = new URLSearchParams();
-  for (const k of ["nombre","celular","correo","ciudad","universidad","codigo","tipo"]) body.set(k, (d.get(k) || "").toString().trim());
+  for (const k of ["nombre","correo","ciudad","universidad","codigo","tipo"]) body.set(k, (d.get(k) || "").toString().trim());
+  body.set("celular", "+" + f.pais.value + digits);
   body.set("codigo", body.get("codigo").toUpperCase());
   body.set("acepto_condiciones", "Sí");
   send.disabled = true; send.textContent = "Enviando…";
